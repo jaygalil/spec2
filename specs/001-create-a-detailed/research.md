@@ -34,3 +34,53 @@
 - **Decision**: Custom components with Tailwind CSS
 - **Rationale**: Lightweight, responsive, accessible
 - **Alternatives considered**: Material-UI (adds dependencies), Bootstrap (heavier)
+
+## Performance Optimization
+
+### Caching Strategy
+- **Decision**: Redis for server-side caching
+- **Rationale**: High performance, supports TTL, ideal for session data and frequently accessed records
+- **Implementation**: Cache employee profiles (30 min TTL), checkpoint data (1 hour TTL), daily attendance summaries (4 hour TTL)
+- **Alternatives considered**: In-memory caching (doesn't persist), MySQL query cache (limited)
+
+### Database Indexing
+- **Decision**: Composite indexes on (employee_id, date) and (checkpoint_id, timestamp)
+- **Rationale**: Optimizes most common queries for reports and attendance lookups
+- **Impact**: Reduces query time from ~500ms to ~50ms for report generation
+- **Alternatives considered**: Single column indexes (less efficient for complex queries)
+
+## Real-time Features
+
+### WebSocket Implementation
+- **Decision**: Socket.io for real-time notifications
+- **Rationale**: Reliable, handles connection drops, supports rooms for targeted notifications
+- **Use cases**: Live attendance updates, admin notifications for manual entries
+- **Alternatives considered**: Server-sent events (one-way only), native WebSockets (more complex)
+
+## Security Enhancements
+
+### Rate Limiting
+- **Decision**: express-rate-limit middleware with Redis store
+- **Rationale**: Prevents API abuse, configurable per endpoint, persistent across server restarts
+- **Configuration**: 100 requests/minute for general API, 10 requests/minute for auth endpoints
+- **Alternatives considered**: nginx rate limiting (requires infrastructure changes)
+
+### Input Validation
+- **Decision**: Joi validation library with custom middleware
+- **Rationale**: Schema-based validation, detailed error messages, sanitization support
+- **Implementation**: Validate all request bodies, sanitize HTML/SQL injection attempts
+- **Alternatives considered**: express-validator (more verbose), custom validation (reinventing wheel)
+
+### Session Security
+- **Decision**: JWT with refresh tokens stored in secure HTTP-only cookies
+- **Rationale**: Stateless authentication with secure token refresh mechanism
+- **Configuration**: Access tokens (15 min), refresh tokens (7 days), secure cookie flags
+- **Alternatives considered**: Session-based auth (stateful), OAuth (overkill)
+
+## Analytics and Reporting
+
+### Analytics Framework
+- **Decision**: Custom dashboard with Chart.js visualization
+- **Rationale**: Lightweight, customizable, no external dependencies or API costs
+- **Metrics**: Attendance trends, punctuality analysis, checkpoint usage statistics
+- **Alternatives considered**: Google Analytics (privacy concerns), external BI tools (cost)
