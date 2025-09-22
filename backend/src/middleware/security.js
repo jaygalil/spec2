@@ -53,8 +53,8 @@ const schemas = {
   // Employee management schemas
   createEmployee: Joi.object({
     employee_id: Joi.string().alphanum().min(3).max(50).required(),
-    first_name: Joi.string().alpha().min(2).max(50).required(),
-    last_name: Joi.string().alpha().min(2).max(50).required(),
+    first_name: Joi.string().pattern(/^[a-zA-Z]+$/).min(2).max(50).required(),
+    last_name: Joi.string().pattern(/^[a-zA-Z]+$/).min(2).max(50).required(),
     email: Joi.string().email().max(255).required(),
     password: Joi.string().min(8).max(100).pattern(new RegExp('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\\$%\\^&\\*])')).required(),
     phone: Joi.string().pattern(/^[\+]?[1-9][\d]{0,15}$/).optional(),
@@ -63,8 +63,8 @@ const schemas = {
   }),
 
   updateEmployee: Joi.object({
-    first_name: Joi.string().alpha().min(2).max(50).optional(),
-    last_name: Joi.string().alpha().min(2).max(50).optional(),
+    first_name: Joi.string().pattern(/^[a-zA-Z]+$/).min(2).max(50).optional(),
+    last_name: Joi.string().pattern(/^[a-zA-Z]+$/).min(2).max(50).optional(),
     email: Joi.string().email().max(255).optional(),
     phone: Joi.string().pattern(/^[\+]?[1-9][\d]{0,15}$/).optional(),
     department: Joi.string().max(100).optional(),

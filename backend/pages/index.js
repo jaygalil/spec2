@@ -6,12 +6,26 @@ export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
-    // Redirect to admin dashboard after a short delay
-    const timer = setTimeout(() => {
-      router.push('/admin/dashboard');
-    }, 2000);
-
-    return () => clearTimeout(timer);
+    // Check if user is already logged in
+    const token = localStorage.getItem('token');
+    const user = localStorage.getItem('user');
+    
+    if (token && user) {
+      try {
+        const userData = JSON.parse(user);
+        // Redirect based on user role
+        const redirectPath = userData.role === 'admin' ? '/admin/dashboard' : '/employee/dashboard';
+        router.push(redirectPath);
+      } catch (error) {
+        // Invalid user data, redirect to login
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        router.push('/login');
+      }
+    } else {
+      // No token, redirect to login
+      router.push('/login');
+    }
   }, [router]);
 
   return (
@@ -42,7 +56,7 @@ export default function Home() {
             marginBottom: '20px',
             fontSize: '28px' 
           }}>
-            📍 DICT Attendance Monitoring System
+            🌌 DICT Attendance Monitoring System
           </h1>
           
           <p style={{ 
@@ -51,7 +65,7 @@ export default function Home() {
             marginBottom: '30px',
             lineHeight: '1.5'
           }}>
-            Admin Checkpoint Management Interface
+            Loading Cosmic Login Experience...
           </p>
           
           <div style={{
@@ -72,7 +86,7 @@ export default function Home() {
           </div>
           
           <p style={{ color: '#888', fontSize: '14px' }}>
-            Redirecting to Admin Dashboard...
+            Preparing the cosmos for you...
           </p>
           
           <div style={{ marginTop: '20px', display: 'flex', gap: '15px', flexWrap: 'wrap', justifyContent: 'center' }}>
